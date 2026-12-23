@@ -1,7 +1,7 @@
 package list
 
 import (
-	"sort"
+	"slices"
 	"strings"
 
 	"github.com/akerl/timber/v2/log"
@@ -52,7 +52,7 @@ func (o Option) String() string {
 		keys[index] = k
 		index++
 	}
-	sort.Strings(keys)
+	slices.Sort(keys)
 
 	for _, k := range keys {
 		str.WriteString(" ")

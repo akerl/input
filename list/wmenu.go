@@ -1,7 +1,7 @@
 package list
 
 import (
-	"fmt"
+	"errors"
 	"os"
 
 	"github.com/dixonwille/wmenu/v5"
@@ -11,7 +11,7 @@ import (
 type WmenuPrompt struct{}
 
 // Execute runs the list prompt
-func (w WmenuPrompt) Execute(msg string, optSet OptionSet) (int, error) {
+func (WmenuPrompt) Execute(msg string, optSet OptionSet) (int, error) {
 	logger.InfoMsg("executing wmenu prompt")
 	c := make(chan int, 1)
 
@@ -22,7 +22,7 @@ func (w WmenuPrompt) Execute(msg string, optSet OptionSet) (int, error) {
 
 	actionFunc := func(opts []wmenu.Opt) error {
 		if opts[0].ID == -1 {
-			return fmt.Errorf("no response provided")
+			return errors.New("no response provided")
 		}
 		c <- opts[0].ID
 		return nil

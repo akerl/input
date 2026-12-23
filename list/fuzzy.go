@@ -1,3 +1,4 @@
+// Package list defines a pick list
 package list
 
 import (
@@ -8,7 +9,7 @@ import (
 type FuzzyPrompt struct{}
 
 // Execute runs the list prompt
-func (f FuzzyPrompt) Execute(msg string, os OptionSet) (int, error) {
+func (FuzzyPrompt) Execute(msg string, os OptionSet) (int, error) {
 	logger.InfoMsg("executing fuzzy prompt")
 	lines := make([]bool, len(os))
 

@@ -1,11 +1,15 @@
 package list
 
 import (
+	"errors"
 	"fmt"
-	"sort"
+	"slices"
 )
 
-// WithInputString returns either the pre-provided selection or the result of a user prompt
+// WithInputString returns either the default or the result of a user prompt
+//
+//revive:disable-next-line:line-length-limit
+//revive:disable-next-line:cognitive-complexity
 func WithInputString(p Prompt, options []string, val, msg string) (string, error) {
 	logger.InfoMsg("running WithInputString helper")
 	if val != "" {
@@ -22,7 +26,7 @@ func WithInputString(p Prompt, options []string, val, msg string) (string, error
 		return options[0], nil
 	}
 
-	sort.Strings(options)
+	slices.Sort(options)
 	os := make(OptionSet, len(options))
 	for index, option := range options {
 		os[index] = Option{Name: option}
@@ -36,6 +40,9 @@ func WithInputString(p Prompt, options []string, val, msg string) (string, error
 
 // WithInputSlice filters options based on a provided slice and then performs a
 // WithInputString prompt
+//
+//revive:disable-next-line:cognitive-complexity
+//revive:disable-next-line:line-length-limit
 func WithInputSlice(p Prompt, options, filterList []string, msg string) (string, error) {
 	logger.InfoMsg("running WithInputSlice helper")
 	switch len(filterList) {
@@ -56,7 +63,7 @@ func WithInputSlice(p Prompt, options, filterList []string, msg string) (string,
 			}
 		}
 		if len(matchList) == 0 {
-			return "", fmt.Errorf("no matching options found")
+			return "", errors.New("no matching options found")
 		}
 		return WithInputString(p, matchList, "", msg)
 	}
