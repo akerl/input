@@ -1,7 +1,7 @@
 github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9 h1:7mZ6wJbk5Abj6wNV1bl5QUt/AwkyovoAg1lMM3/ehFE=
 github.com/akerl/go-fuzzyfinder v0.8.1-0.20240219013315-145c720c8ce9/go.mod h1:Bjpz5im+tppKE9Ii6UK1h+6RaX/lUvJ0ruO4LIYRkqo=
-github.com/akerl/timber/v2 v2.0.1 h1:hY4VCOJns7KsxwxP/ifSt3Rz9GZCfKewapaimObnA2E=
-github.com/akerl/timber/v2 v2.0.1/go.mod h1:jBjRGI2CWuvbZlrZkp1JO/X51pMlbg72NFy+Vnd59oI=
+github.com/akerl/timber/v2 v2.0.3 h1:hTinZDodVCZCO86eGab8Z3JTlXMjx7OnZ7Y21S2jTcE=
+github.com/akerl/timber/v2 v2.0.3/go.mod h1:jBjRGI2CWuvbZlrZkp1JO/X51pMlbg72NFy+Vnd59oI=
 github.com/davecgh/go-spew v1.1.0 h1:ZDRjVQ15GmhC3fiQ8ni8+OwkZQO4DARzQgrnXU1Liz8=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/daviddengcn/go-colortext v0.0.0-20180409174941-186a3d44e920 h1:d/cVoZOrJPJHKH1NdeUjyVAWKp4OpOT+Q+6T1sH7jeU=
